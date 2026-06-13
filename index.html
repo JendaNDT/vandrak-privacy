@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zásady ochrany osobních údajů - Vandrák</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #7f8c8d;
+        }
+        p, li {
+            font-size: 16px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 85%;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 14px;
+            color: #95a5a6;
+            text-align: center;
+            border-top: 1px solid #ecf0f1;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Zásady ochrany osobních údajů (Privacy Policy)</h1>
+        <p><strong>Aplikace:</strong> Vandrák<br><strong>Poslední aktualizace:</strong> 13. června 2026</p>
+        <p>Tyto zásady ochrany osobních údajů vysvětlují, jakým způsobem mobilní aplikace <strong>Vandrák</strong> shromažďuje, zpracovává a chrání vaše údaje, zejména údaje o vaší poloze.</p>
+        
+        <h2>1. Jaká data shromažďujeme a jak je používáme</h2>
+        <h3>1.1 Údaje o poloze (Klíčová funkce)</h3>
+        <p>Aplikace Vandrák je určena k plánování a záznamu turistických výletů (vandrů). Pro zajištění těchto funkcí Aplikace vyžaduje přístup k poloze vašeho zařízení:</p>
+        <ul>
+            <li><strong>Záznamník trasy (Trip Recorder):</strong> Pokud aktivujete nahrávání trasy, Aplikace zaznamenává souřadnice GPS, čas a nadmořskou výšku. Tento záznam probíhá prostřednictvím <strong>Foreground Service (služby na popředí)</strong>, což znamená, že Aplikace shromažďuje údaje o poloze, i když je zařízení zamčené nebo běží jiná aplikace. Záznam trasy se ukládá lokálně do paměti telefonu a uživatel jej může dobrovolně sdílet se svou skupinou.</li>
+            <li><strong>Sdílení polohy (Radar):</strong> Pokud v nastavení zapnete funkci „Radar“ a jste připojeni k online skupině, vaše aktuální poloha je periodicky odesílána na cloudový server, aby ji ostatní členové vaší skupiny viděli na mapě. Tuto funkci můžete kdykoli vypnout nebo se přepnout do „Ghost Mode“ (režim skrytí).</li>
+        </ul>
+        
+        <h3>1.2 Osobní a profilové údaje</h3>
+        <ul>
+            <li><strong>Přezdívka (Nickname):</strong> Pro snadnou identifikaci v rámci skupiny si můžete v nastavení zvolit přezdívku. Tato přezdívka se odesílá na server pouze v případě připojení k online vandru.</li>
+            <li><strong>Identifikátor uživatele:</strong> Aplikace generuje náhodný, anonymní identifikátor (User ID) při přihlášení ke cloudovým službám. Nepožadujeme registraci přes e-mail, telefonní číslo ani sociální sítě.</li>
+        </ul>
+        
+        <h3>1.3 Fotoaparát a soubory</h3>
+        <ul>
+            <li><strong>Fotoaparát:</strong> Aplikace vyžaduje přístup k fotoaparátu výhradně pro načítání QR kódů (tzv. „Vandrkódů“) pro rychlé připojení k přátelům a import nastavení. Obrazy z fotoaparátu se nikam neodesílají a zpracovávají se lokálně v zařízení.</li>
+            <li><strong>Média a soubory:</strong> Aplikace přistupuje k úložišti pouze za účelem uložení vámi pořízených fotografií do lokálního fotodeníku a pro účely vytvoření/obnovení zálohy dat (ZIP).</li>
+        </ul>
+        
+        <h2>2. Sdílení a přenos dat</h2>
+        <p>Aplikace je navržena jako <strong>offline-first</strong>. Pokud nepoužíváte online funkce, všechna data zůstávají pouze ve vašem telefonu.</p>
+        <p>Pokud se připojíte k online vandru, data jsou přenášena na cloudovou platformu <strong>Supabase</strong> (přes zabezpečené HTTPS rozhraní) za účelem synchronizace se členy vaší skupiny:</p>
+        <ul>
+            <li>Přístup k těmto datům mají výhradně uživatelé, kteří znají tajný kód vašeho vandru (Vandrkód).</li>
+            <li>Databáze je zabezpečena pravidly Row Level Security (RLS), která brání neoprávněnému přístupu k datům.</li>
+        </ul>
+        <p>Aplikace neprodává ani nesdílí vaše data s žádnými inzertními sítěmi ani marketingovými agenturami.</p>
+        
+        <h2>3. Externí rozhraní (API klíče třetích stran)</h2>
+        <p>Uživatelé mohou v nastavení aplikace dobrovolně vložit své vlastní API klíče pro doplňkové služby:</p>
+        <ul>
+            <li><strong>MapTiler API:</strong> Pro načítání specifických mapových podkladů.</li>
+            <li><strong>Gemini API (Google):</strong> Pro využití AI asistenta v plánovači.</li>
+        </ul>
+        <p>Tyto klíče jsou uloženy bezpečně v lokálním úložišti <code>DataStore</code>, které je <strong>vyloučeno</strong> z automatického zálohování systému Android (Android Auto Backup) i z přenosu na jiné zařízení. Dotazy na tato API jsou odesílány přímo z vašeho zařízení na servery příslušných poskytovatelů.</p>
+        
+        <h2>4. Uchovávání a mazání dat</h2>
+        <ul>
+            <li><strong>Lokální data:</strong> Všechna data v telefonu můžete kdykoli smazat vymazáním dat Aplikace v nastavení systému Android, případně odinstalováním Aplikace.</li>
+            <li><strong>Cloudová data:</strong> Sdílená data na serveru (polohy radaru, sdílené itineráře, vzkazy) se automaticky mažou po skončení platnosti nebo smazáním vandru.</li>
+            <li><strong>Žádost o smazání dat:</strong> Pokud si přejete trvale smazat jakákoli data uložená na cloudových serverech, kontaktujte nás na e-mailu vývojáře nebo použijte tlačítko „Odpojit se od backendu“ přímo v nastavení aplikace.</li>
+        </ul>
+        
+        <h2>5. Souhlas a změny zásad</h2>
+        <p>Používáním Aplikace a udělením oprávnění k poloze vyjadřujete souhlas s těmito Zásadami ochrany osobních údajů. Tyto zásady můžeme občas aktualizovat. O všech významných změnách vás budeme informovat prostřednictvím aktualizace aplikace v obchodě Google Play.</p>
+        
+        <div class="footer">
+            <p>&copy; 2026 Vandrák. Všechna práva vyhrazena.</p>
+        </div>
+    </div>
+</body>
+</html>
